@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix SinTriangulate - Đo Khoảng Cách Định Lý Sin",
+  "description": "Ứng dụng đo khoảng cách thực tế bằng Định lý Sin từ cạnh chuẩn 1 mét và hai góc nhập thủ công, trực quan hóa tam giác và phân tích hình học chi tiết.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

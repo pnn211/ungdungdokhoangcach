@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  code, pre, kbd, samp, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+@keyframes liquidEnterRight {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(28px, 6px, 0) scale(0.982);
+  }
+  55% {
+    opacity: 0.92;
+    filter: blur(1.5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liquidEnterLeft {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(-28px, 6px, 0) scale(0.982);
+  }
+  55% {
+    opacity: 0.92;
+    filter: blur(1.5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liquidGlassSweep {
+  0% {
+    opacity: 0.85;
+    transform: translateX(-65%) skewX(-16deg);
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(135%) skewX(-16deg);
+  }
+}
+
+@keyframes liquidPillStretch {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  42% {
+    transform: scaleX(1.1) scaleY(0.93);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.animate-liquid-enter-right {
+  animation: liquidEnterRight 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
+}
+
+.animate-liquid-enter-left {
+  animation: liquidEnterLeft 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
+}
+
+.animate-liquid-sweep {
+  animation: liquidGlassSweep 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-liquid-pill {
+  animation: liquidPillStretch 460ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+@keyframes liquidThumbStretch {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  40% {
+    transform: scaleX(1.24) scaleY(0.86);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.animate-liquid-thumb {
+  animation: liquidThumbStretch 440ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+@keyframes liquidLayerFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-liquid-layer {
+  animation: liquidLayerFade 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-liquid-enter-right,
+  .animate-liquid-enter-left,
+  .animate-liquid-sweep,
+  .animate-liquid-pill,
+  .animate-liquid-thumb,
+  .animate-liquid-layer {
+    animation: none !important;
+  }
+}
+
